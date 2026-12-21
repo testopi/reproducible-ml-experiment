@@ -1,0 +1,32 @@
+services:
+  mlflow:
+    image: python:3.10-slim
+    working_dir: /mlflow
+    command:
+      - sh
+      - -c
+      - |
+        pip install --no-cache-dir mlflow==2.11.0 &&
+        mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:///mlflow.db --serve-artifacts --artifacts-destination /mlartifacts
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow_db:/mlflow
+      - mlflow_artifacts:/mlartifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  experiment:
+    build: .
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
+volumes:
+  mlflow_db:
+  mlflow_artifacts:

@@ -1,0 +1,20 @@
+{
+  "title": "Reproducible Benchmark Environment for Machine Learning Experiments",
+  "description": "Відтворюваний пакет обчислювального експерименту з класифікації Iris, що містить код Python, Docker-конфігурацію та інтеграцію MLflow для збереження параметрів і метрик.",
+  "creators": [
+    {
+      "name": "Богуцький О.О.",
+      "affiliation": "Хмельницький національний університет"
+    }
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "reproducibility",
+    "machine learning",
+    "docker",
+    "mlflow",
+    "DVC",
+    "open science"
+  ]
+}
